@@ -1,6 +1,10 @@
 import { Navigate, Route, Routes } from "react-router";
 import LoginPage from "../pages/auth/LoginPage";
 import DashboardPage from "../pages/dashboard/DashboardPage";
+import PatientsPage from "../pages/patients/PatientsPage";
+import AddPatientPage from "../pages/patients/AddPatientPage";
+import PatientDetailsPage from "../pages/patients/PatientDetailsPage";
+import EditPatientPage from "../pages/patients/EditPatientPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import ProtectedRoute from "./ProtectedRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -15,6 +19,10 @@ function AppRoutes() {
       <Route element={<ProtectedRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/patients" element={<PatientsPage />} />
+          <Route path="/patients/add" element={<AddPatientPage />} />
+          <Route path="/patients/:id" element={<PatientDetailsPage />} />
+          <Route path="/patients/:id/edit" element={<EditPatientPage />} />
         </Route>
       </Route>
 

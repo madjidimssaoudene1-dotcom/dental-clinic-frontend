@@ -3,11 +3,28 @@ import StatCard from "../../components/dashboard/StatCard";
 import {
   getDashboardStats,
   getTodayAppointments,
+  getMonthlyRevenue,
 } from "../../api/dashboardApi";
+
+import StatusBadge from "../../components/dashboard/StatusBadge";
+
+import RevenueChart from "../../components/dashboard/RevenueChart";
+
+import {
+  Users,
+  CalendarDays,
+  DollarSign,
+  Stethoscope,
+  UserPlus,
+  CalendarPlus,
+  ClipboardPlus,
+  Pill,
+} from "lucide-react";
 
 function DashboardPage() {
   const [stats, setStats] = useState(null);
   const [appointments, setAppointments] = useState([]);
+  const [revenue, setRevenue] = useState([]);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -18,13 +35,23 @@ function DashboardPage() {
         setLoading(true);
         setError("");
 
-        const [statsData, appointmentsData] = await Promise.all([
+        const [statsData, appointmentsData, revenueData] = await Promise.all([
           getDashboardStats(),
           getTodayAppointments(),
+          getMonthlyRevenue(),
         ]);
 
         setStats(statsData);
+
         setAppointments(appointmentsData.appointments || []);
+
+        const formattedRevenue = (revenueData.revenue || []).map((item) => ({
+          month: `${item._id.month}/${item._id.year}`,
+          revenue: item.revenue,
+          treatments: item.treatments,
+        }));
+
+        setRevenue(formattedRevenue);
       } catch (err) {
         console.error("Dashboard loading error:", err);
 
@@ -41,7 +68,7 @@ function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex `min-h-400px` items-center justify-center">
+      <div className="flex min-h-100 items-center justify-center">
         <div className="text-center">
           <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-slate-200 border-t-cyan-600" />
 
@@ -79,14 +106,14 @@ function DashboardPage() {
         <StatCard
           title="Total Patients"
           value={stats?.totalPatients ?? 0}
-          icon="👥"
+          icon={Users}
           description="Registered patients"
         />
 
         <StatCard
           title="Today's Appointments"
           value={appointments.length}
-          icon="📅"
+          icon={CalendarDays}
           description="Appointments today"
         />
 
@@ -95,14 +122,14 @@ function DashboardPage() {
           value={
             (stats?.totalTreatments ?? 0) - (stats?.completedTreatments ?? 0)
           }
-          icon="🦷"
+          icon={Stethoscope}
           description="Ongoing treatments"
         />
 
         <StatCard
           title="Total Revenue"
           value={`${stats?.totalRevenue ?? 0} DA`}
-          icon="💰"
+          icon={DollarSign}
           description="Completed treatments"
         />
       </div>
@@ -183,9 +210,9 @@ function DashboardPage() {
                           {time}
                         </p>
 
-                        <span className="text-xs capitalize text-cyan-600">
-                          {appointment.status || "scheduled"}
-                        </span>
+                        <StatusBadge
+                          status={appointment.status || "scheduled"}
+                        />
                       </div>
                     </div>
                   );
@@ -206,7 +233,9 @@ function DashboardPage() {
 
             <div className="mt-5 space-y-3">
               <button className="flex w-full items-center gap-3 rounded-lg border border-slate-200 p-3 text-left transition hover:border-cyan-300 hover:bg-cyan-50">
-                <span className="text-xl">👤</span>
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-100">
+                  <UserPlus className="h-5 w-5 text-cyan-600" />
+                </div>
 
                 <div>
                   <p className="text-sm font-medium text-slate-800">
@@ -220,7 +249,9 @@ function DashboardPage() {
               </button>
 
               <button className="flex w-full items-center gap-3 rounded-lg border border-slate-200 p-3 text-left transition hover:border-cyan-300 hover:bg-cyan-50">
-                <span className="text-xl">📅</span>
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100">
+                  <CalendarPlus className="h-5 w-5 text-blue-600" />
+                </div>
 
                 <div>
                   <p className="text-sm font-medium text-slate-800">
@@ -234,7 +265,9 @@ function DashboardPage() {
               </button>
 
               <button className="flex w-full items-center gap-3 rounded-lg border border-slate-200 p-3 text-left transition hover:border-cyan-300 hover:bg-cyan-50">
-                <span className="text-xl">🦷</span>
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-purple-100">
+                  <ClipboardPlus className="h-5 w-5 text-purple-600" />
+                </div>
 
                 <div>
                   <p className="text-sm font-medium text-slate-800">
@@ -248,7 +281,9 @@ function DashboardPage() {
               </button>
 
               <button className="flex w-full items-center gap-3 rounded-lg border border-slate-200 p-3 text-left transition hover:border-cyan-300 hover:bg-cyan-50">
-                <span className="text-xl">💊</span>
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-pink-100">
+                  <Pill className="h-5 w-5 text-pink-600" />
+                </div>
 
                 <div>
                   <p className="text-sm font-medium text-slate-800">
@@ -263,6 +298,35 @@ function DashboardPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Monthly Revenue */}
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="mb-5">
+          <h2 className="font-semibold text-slate-800">Monthly Revenue</h2>
+
+          <p className="mt-1 text-xs text-slate-500">
+            Revenue from completed treatments
+          </p>
+        </div>
+
+        {revenue.length === 0 ? (
+          <div className="flex h-80 items-center justify-center">
+            <div className="text-center">
+              <div className="text-4xl">📊</div>
+
+              <p className="mt-3 font-medium text-slate-700">
+                No revenue data available
+              </p>
+
+              <p className="mt-1 text-sm text-slate-500">
+                Revenue will appear here when completed treatments are recorded.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <RevenueChart data={revenue} />
+        )}
       </div>
     </div>
   );

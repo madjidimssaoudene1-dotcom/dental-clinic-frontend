@@ -11,4 +11,10 @@ export const API_ENDPOINTS = {
     TODAY_APPOINTMENTS: "/dashboard/today-appointments",
     REVENUE: "/dashboard/revenue",
   },
+
+  PATIENTS: {
+    LIST: "/patients",
+    BY_ID: (id) => `/patients/${id}`,
+    FULL_RECORD: (id) => `/patients/${id}/full-record`,
+  },
 };
