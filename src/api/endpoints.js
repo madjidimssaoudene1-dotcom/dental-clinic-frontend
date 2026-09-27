@@ -17,4 +17,9 @@ export const API_ENDPOINTS = {
     BY_ID: (id) => `/patients/${id}`,
     FULL_RECORD: (id) => `/patients/${id}/full-record`,
   },
+
+  APPOINTMENTS: {
+    LIST: "/appointments",
+    BY_ID: (id) => `/appointments/${id}`,
+  },
 };
