@@ -22,4 +22,10 @@ export const API_ENDPOINTS = {
     LIST: "/appointments",
     BY_ID: (id) => `/appointments/${id}`,
   },
+
+    TREATMENTS: {
+    LIST: "/treatments",
+    BY_ID: (id) => `/treatments/${id}`,
+    BY_PATIENT: (patientId) => `/treatments/patient/${patientId}`,
+  },
 };

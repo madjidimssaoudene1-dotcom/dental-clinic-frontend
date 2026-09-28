@@ -9,6 +9,10 @@ import AppointmentsPage from "../pages/appointments/AppointmentsPage";
 import AddAppointmentPage from "../pages/appointments/AddAppointmentPage";
 import AppointmentDetailsPage from "../pages/appointments/AppointmentDetailsPage";
 import EditAppointmentPage from "../pages/appointments/EditAppointmentPage";
+import TreatmentsPage from "../pages/treatments/TreatmentsPage";
+import AddTreatmentPage from "../pages/treatments/AddTreatmentPage";
+import ViewTreatmentPage from "../pages/treatments/ViewTreatmentPage";
+import EditTreatmentPage from "../pages/treatments/EditTreatmentPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import ProtectedRoute from "./ProtectedRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -31,6 +35,10 @@ function AppRoutes() {
           <Route path="/appointments/add" element={<AddAppointmentPage />} />
           <Route path="/appointments/:id" element={<AppointmentDetailsPage />} />
           <Route path="/appointments/:id/edit" element={<EditAppointmentPage />} />
+          <Route path="/treatments/add" element={<AddTreatmentPage />} />
+          <Route path="/treatments/:id/edit" element={<EditTreatmentPage />} />
+          <Route path="/treatments/:id" element={<ViewTreatmentPage />} />
+          <Route path="/treatments" element={<TreatmentsPage />} />
         </Route>
       </Route>
 
