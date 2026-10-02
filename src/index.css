@@ -36,3 +36,77 @@
     cursor: pointer;
   }
 }
+
+/* Dental chart printing */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 6mm;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  /* Hide navigation and interactive controls */
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Remove layout constraints */
+  main {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Reduce chart spacing for paper */
+  #root .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 8px !important;
+  }
+
+  #root .p-6 {
+    padding: 10px !important;
+  }
+
+  #root .mt-8 {
+    margin-top: 12px !important;
+  }
+
+  #root .my-8 {
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* Keep the whole chart together when possible */
+  #root .rounded-xl {
+    break-inside: avoid;
+  }
+
+  /* Keep tooth buttons visible */
+  button[title^="Tooth "] {
+    display: inline-flex !important;
+    visibility: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Preserve condition colors in the PDF */
+  * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+}

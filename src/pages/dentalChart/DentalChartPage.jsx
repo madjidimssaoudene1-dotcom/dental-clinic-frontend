@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Printer } from "lucide-react";
 
 import { getDentalChart, updateTooth } from "../../api/dentalChartApi";
 
@@ -133,24 +133,36 @@ function DentalChartPage() {
   return (
     <div className="space-y-6">
       {/* Page header */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => navigate("/patients")}
+            className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+
+          <div>
+            <h1 className="text-2xl font-bold text-slate-800">Dental Chart</h1>
+
+            {patient && (
+              <p className="mt-1 text-sm text-slate-500">
+                {patient.firstName} {patient.lastName}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Print button */}
         <button
           type="button"
-          onClick={() => navigate("/patients")}
-          className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+          onClick={() => window.print()}
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-cyan-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-cyan-700"
         >
-          <ArrowLeft className="h-5 w-5" />
+          <Printer className="h-4 w-4" />
+          Print Dental Chart
         </button>
-
-        <div>
-          <h1 className="text-2xl font-bold text-slate-800">Dental Chart</h1>
-
-          {patient && (
-            <p className="mt-1 text-sm text-slate-500">
-              {patient.firstName} {patient.lastName}
-            </p>
-          )}
-        </div>
       </div>
 
       {/* Error message */}
@@ -203,7 +215,7 @@ function DentalChartPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
               {upperTeeth.map((toothNumber) => (
                 <Tooth
                   key={toothNumber}
@@ -232,7 +244,7 @@ function DentalChartPage() {
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-2">
+            <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
               {lowerTeeth.map((toothNumber) => (
                 <Tooth
                   key={toothNumber}
