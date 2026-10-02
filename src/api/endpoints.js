@@ -23,9 +23,16 @@ export const API_ENDPOINTS = {
     BY_ID: (id) => `/appointments/${id}`,
   },
 
-    TREATMENTS: {
+  TREATMENTS: {
     LIST: "/treatments",
     BY_ID: (id) => `/treatments/${id}`,
     BY_PATIENT: (patientId) => `/treatments/patient/${patientId}`,
+  },
+
+  DENTAL_CHART: {
+    BY_PATIENT: (patientId) => `/dental-chart/patient/${patientId}`,
+
+    UPDATE_TOOTH: (patientId, toothNumber) =>
+      `/dental-chart/patient/${patientId}/tooth/${toothNumber}`,
   },
 };

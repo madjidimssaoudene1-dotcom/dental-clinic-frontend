@@ -1,22 +1,37 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useContext } from "react";
+
 import { AuthContext } from "../../context/AuthContext";
-import { Search, UserPlus, Eye, Pencil, Trash2, Users } from "lucide-react";
+
+import {
+  Search,
+  UserPlus,
+  Eye,
+  Pencil,
+  Trash2,
+  Users,
+  Stethoscope,
+} from "lucide-react";
 
 import { getPatients, deletePatient } from "../../api/patientApi";
 
 function PatientsPage() {
   const { user } = useContext(AuthContext);
+
   const [patients, setPatients] = useState([]);
   const [search, setSearch] = useState("");
+
   const [patientToDelete, setPatientToDelete] = useState(null);
+
   const [deleting, setDeleting] = useState(false);
+
   const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Load patients from the backend.
   const loadPatients = async (searchValue = "") => {
     try {
       setLoading(true);
@@ -34,10 +49,12 @@ function PatientsPage() {
     }
   };
 
+  // Load patients when the page opens.
   useEffect(() => {
     loadPatients();
   }, []);
 
+  // Handle patient search.
   const handleSearch = (event) => {
     const value = event.target.value;
 
@@ -45,6 +62,7 @@ function PatientsPage() {
     loadPatients(value);
   };
 
+  // Delete patient.
   const handleDelete = async () => {
     if (!patientToDelete) return;
 
@@ -55,7 +73,7 @@ function PatientsPage() {
 
       setPatientToDelete(null);
 
-      // Reload the patients list
+      // Reload the patients list.
       loadPatients();
     } catch (err) {
       console.error("Delete patient error:", err);
@@ -78,6 +96,7 @@ function PatientsPage() {
           </p>
         </div>
 
+        {/* Add Patient */}
         <button
           type="button"
           onClick={() => navigate("/patients/add")}
@@ -90,6 +109,7 @@ function PatientsPage() {
 
       {/* Search and count */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        {/* Search */}
         <div className="relative w-full sm:max-w-md">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
 
@@ -102,6 +122,7 @@ function PatientsPage() {
           />
         </div>
 
+        {/* Patient count */}
         <div className="flex items-center gap-2 text-sm text-slate-500">
           <Users className="h-4 w-4" />
 
@@ -226,6 +247,7 @@ function PatientsPage() {
                       {/* Actions */}
                       <td className="px-5 py-4">
                         <div className="flex items-center justify-end gap-2">
+                          {/* View patient */}
                           <button
                             type="button"
                             title="View patient"
@@ -235,6 +257,7 @@ function PatientsPage() {
                             <Eye className="h-4 w-4" />
                           </button>
 
+                          {/* Edit patient */}
                           <button
                             type="button"
                             title="Edit patient"
@@ -246,6 +269,19 @@ function PatientsPage() {
                             <Pencil className="h-4 w-4" />
                           </button>
 
+                          {/* Dental Chart */}
+                          <button
+                            type="button"
+                            title="Dental Chart"
+                            onClick={() =>
+                              navigate(`/patients/${patient._id}/dental-chart`)
+                            }
+                            className="rounded-lg p-2 text-slate-500 transition hover:bg-purple-50 hover:text-purple-600"
+                          >
+                            <Stethoscope className="h-4 w-4" />
+                          </button>
+
+                          {/* Delete patient */}
                           {user?.role === "admin" && (
                             <button
                               type="button"
@@ -267,6 +303,7 @@ function PatientsPage() {
         </div>
       )}
 
+      {/* Delete confirmation modal */}
       {patientToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
           <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl">
@@ -294,6 +331,7 @@ function PatientsPage() {
 
             {/* Actions */}
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              {/* Cancel */}
               <button
                 type="button"
                 onClick={() => setPatientToDelete(null)}
@@ -303,6 +341,7 @@ function PatientsPage() {
                 Cancel
               </button>
 
+              {/* Delete */}
               <button
                 type="button"
                 onClick={handleDelete}
