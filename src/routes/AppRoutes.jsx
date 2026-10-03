@@ -16,6 +16,7 @@ import EditTreatmentPage from "../pages/treatments/EditTreatmentPage";
 import PatientTreatmentHistoryPage from "../pages/treatments/PatientTreatmentHistoryPage";
 import DentalChartPatientsPage from "../pages/dentalChart/DentalChartPatientsPage";
 import DentalChartPage from "../pages/dentalChart/DentalChartPage";
+import PrescriptionsPage from "../pages/prescriptions/PrescriptionsPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import ProtectedRoute from "./ProtectedRoute";
 import DashboardLayout from "../layouts/DashboardLayout";
@@ -42,9 +43,10 @@ function AppRoutes() {
           <Route path="/treatments/:id/edit" element={<EditTreatmentPage />} />
           <Route path="/treatments/:id" element={<ViewTreatmentPage />} />
           <Route path="/treatments" element={<TreatmentsPage />} />
-          <Route  path="/patients/:id/treatments" element={<PatientTreatmentHistoryPage />} />
-          <Route  path="/dental-chart"  element={<DentalChartPatientsPage />} />
-          <Route  path="/patients/:id/dental-chart"  element={<DentalChartPage />} />
+          <Route path="/patients/:id/treatments" element={<PatientTreatmentHistoryPage />} />
+          <Route path="/dental-chart"  element={<DentalChartPatientsPage />} />
+          <Route path="/patients/:id/dental-chart"  element={<DentalChartPage />} />
+          <Route path="/prescriptions" element={<PrescriptionsPage />} />
         </Route>
       </Route>
 

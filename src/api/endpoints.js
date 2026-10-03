@@ -35,4 +35,10 @@ export const API_ENDPOINTS = {
     UPDATE_TOOTH: (patientId, toothNumber) =>
       `/dental-chart/patient/${patientId}/tooth/${toothNumber}`,
   },
+
+    PRESCRIPTIONS: {
+    CREATE: "/prescriptions",
+    BY_PATIENT: (patientId) =>
+      `/prescriptions/patient/${patientId}`,
+  },
 };
