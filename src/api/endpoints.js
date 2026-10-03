@@ -36,9 +36,14 @@ export const API_ENDPOINTS = {
       `/dental-chart/patient/${patientId}/tooth/${toothNumber}`,
   },
 
-    PRESCRIPTIONS: {
+  PRESCRIPTIONS: {
     CREATE: "/prescriptions",
-    BY_PATIENT: (patientId) =>
-      `/prescriptions/patient/${patientId}`,
+    BY_PATIENT: (patientId) => `/prescriptions/patient/${patientId}`,
+  },
+
+  MEDICAL_DOCUMENTS: {
+    UPLOAD: (patientId) => `/uploads/patient/${patientId}`,
+    BY_PATIENT: (patientId) => `/uploads/patient/${patientId}`,
+    DELETE: (id) => `/uploads/${id}`,
   },
 };
