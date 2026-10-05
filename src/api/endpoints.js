@@ -46,4 +46,14 @@ export const API_ENDPOINTS = {
     BY_PATIENT: (patientId) => `/uploads/patient/${patientId}`,
     DELETE: (id) => `/uploads/${id}`,
   },
+
+  USERS: {
+    LIST: "/users",
+    CREATE: "/users",
+    BY_ID: (id) => `/users/${id}`,
+    UPDATE: (id) => `/users/${id}`,
+    CHANGE_ROLE: (id) => `/users/${id}/role`,
+    RESET_PASSWORD: (id) => `/users/${id}/password`,
+    DELETE: (id) => `/users/${id}`,
+  },
 };

@@ -18,9 +18,10 @@ import DentalChartPatientsPage from "../pages/dentalChart/DentalChartPatientsPag
 import DentalChartPage from "../pages/dentalChart/DentalChartPage";
 import PrescriptionsPage from "../pages/prescriptions/PrescriptionsPage";
 import MedicalDocumentsPage from "../pages/documents/MedicalDocumentsPage";
+import UsersPage from "../pages/users/UsersPage";
 import NotFoundPage from "../pages/NotFoundPage";
 import ProtectedRoute from "./ProtectedRoute";
-import DashboardLayout from "../layouts/DashboardLayout";
+import DashboardLayout from "../components/layouts/DashboardLayout";
 
 function AppRoutes() {
   return (
@@ -49,6 +50,7 @@ function AppRoutes() {
           <Route path="/patients/:id/dental-chart"  element={<DentalChartPage />} />
           <Route path="/prescriptions" element={<PrescriptionsPage />} />
           <Route path="/documents" element={<MedicalDocumentsPage />} />
+          <Route path="/users" element={<UsersPage />} />
       </Route>
       </Route>
 
