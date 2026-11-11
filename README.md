@@ -1,16 +1,140 @@
-# React + Vite
+# Dental Clinic Management System — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
 
-Currently, two official plugins are available:
+The Dental Clinic Management System is a web application designed to help dental clinics manage their daily activities and patient records.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository contains the frontend application built with React, Vite, and Tailwind CSS.
 
-## React Compiler
+The frontend communicates with a REST API backend to manage clinic information.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router
+- Axios
+- Context API
+- Lucide React
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Main Features
+
+- User login and authentication.
+- Role-based access to application features.
+- Dashboard with statistics.
+- Patient management.
+- Appointment management.
+- Treatment management.
+- Interactive dental chart.
+- Prescription management.
+- Medical document management.
+- User management.
+- Responsive user interface.
+
+## Project Structure
+
+```text
+dental-clinic-frontend/
+├── public/
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   ├── routes/
+│   ├── services/
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── package.json
+├── vite.config.js
+└── .env
+```
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_FRONTEND_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project
+
+```bash
+cd dental-clinic-frontend
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+For production, configure the deployed backend API URL:
+
+```env
+VITE_API_URL=https://dental-clinic-backend-f7uu.onrender.com/api
+```
+
+### 5. Start the development server
+
+```bash
+npm run dev
+```
+
+The frontend will normally be available at:
+
+```text
+http://localhost:5173
+```
+
+### 6. Build for production
+
+```bash
+npm run build
+```
+
+The production files will be generated in the `dist` folder.
+
+## Backend Connection
+
+The frontend communicates with the backend through Axios.
+
+Backend repository: `dental-clinic-backend`
+
+Production API:
+
+https://dental-clinic-backend-f7uu.onrender.com
+
+## Deployment
+
+- Frontend hosting: Vercel
+- Backend hosting: Render
+- Database: MongoDB Atlas
+- Version control: GitHub
+
+## Authentication
+
+The application uses JWT authentication.
+
+The authentication system manages:
+
+- User login.
+- Protected routes.
+- User roles.
+- Authentication context.
+- Session management.
+
+## Author
+
+Dental Clinic Management System — Full Stack Web Development Project.
