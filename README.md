@@ -2,11 +2,11 @@
 
 ## Overview
 
-The Dental Clinic Management System is a web application designed to help dental clinics manage their daily activities and patient records.
+The Dental Clinic Management System is a full-stack web application designed to help dental clinics manage their daily activities, patient records, appointments, treatments, and payments.
 
-This repository contains the frontend application built with React, Vite, and Tailwind CSS.
+This repository contains the frontend application, developed using React, Vite, and Tailwind CSS.
 
-The frontend communicates with a REST API backend to manage clinic information.
+The frontend communicates with a REST API backend to provide a complete clinic management experience for administrators, dentists, assistants, and patients.
 
 ## Technologies Used
 
@@ -18,20 +18,84 @@ The frontend communicates with a REST API backend to manage clinic information.
 - Axios
 - Context API
 - Lucide React
+- React Hot Toast
 
 ## Main Features
 
-- User login and authentication.
-- Role-based access to application features.
-- Dashboard with statistics.
-- Patient management.
-- Appointment management.
-- Treatment management.
-- Interactive dental chart.
-- Prescription management.
-- Medical document management.
-- User management.
-- Responsive user interface.
+### Authentication and User Management
+
+- User login and authentication using JWT.
+- Role-based access control.
+- Protected routes.
+- User management for administrators.
+- Patient self-registration.
+- Separate interfaces for staff and patients.
+
+### Dashboard
+
+- Clinic statistics.
+- Today's appointments.
+- Revenue information.
+
+### Patient Management
+
+- Create, view, update, and delete patient records.
+- Search and manage patient information.
+- View complete patient medical records.
+- Access treatments, dental charts, appointments, prescriptions, and medical documents from the patient profile.
+
+### Appointment Management
+
+- Create and manage appointments.
+- View and update appointment statuses.
+- Patient appointment booking from home.
+- Patient appointment history.
+- New patient bookings are submitted with a pending status.
+- Staff can review and approve pending appointments.
+
+### Treatment Management
+
+- Create and manage dental treatments.
+- Track treatment descriptions, costs, dates, and statuses.
+- View treatment history inside patient profiles.
+
+### Interactive Dental Chart
+
+- Interactive dental chart for permanent teeth.
+- Record tooth conditions.
+- Update and manage dental records inside patient profiles.
+
+### Payment Management
+
+- Record patient payments.
+- Track partial and installment payments.
+- View payment history.
+- Track total amounts paid.
+
+### Prescription Management
+
+- Create and manage patient prescriptions.
+- Access prescription records.
+
+### Medical Document Management
+
+- Upload and manage patient medical documents.
+- Support for PDF and image files.
+
+### Patient Portal
+
+- Patient account registration.
+- Secure patient login.
+- Patient dashboard.
+- Book dental appointments online.
+- View personal appointments and their statuses.
+
+### User Interface
+
+- Responsive design.
+- Tailwind CSS styling.
+- Reusable React components.
+- Toast notifications and form validation.
 
 ## Project Structure
 
@@ -39,11 +103,12 @@ The frontend communicates with a REST API backend to manage clinic information.
 dental-clinic-frontend/
 ├── public/
 ├── src/
+│   ├── api/
 │   ├── components/
 │   ├── context/
+│   ├── hooks/
 │   ├── pages/
 │   ├── routes/
-│   ├── services/
 │   ├── App.jsx
 │   └── main.jsx
 ├── index.html
@@ -57,7 +122,7 @@ dental-clinic-frontend/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_FRONTEND_GITHUB_REPOSITORY_URL
+git clone https://github.com/madjidimssaoudene1-dotcom/dental-clinic-frontend
 ```
 
 ### 2. Navigate to the project
@@ -110,11 +175,8 @@ The production files will be generated in the `dist` folder.
 
 The frontend communicates with the backend through Axios.
 
-Backend repository: `dental-clinic-backend`
-
-Production API:
-
-https://dental-clinic-backend-f7uu.onrender.com
+- Backend repository: `dental-clinic-backend`
+- Production API: [https://dental-clinic-backend-f7uu.onrender.com](https://dental-clinic-backend-f7uu.onrender.com)
 
 ## Deployment
 
@@ -123,17 +185,25 @@ https://dental-clinic-backend-f7uu.onrender.com
 - Database: MongoDB Atlas
 - Version control: GitHub
 
-## Authentication
+## Authentication and Security
 
-The application uses JWT authentication.
+The application uses JWT authentication and role-based authorization.
+
+Supported roles:
+
+- Admin
+- Dentist
+- Assistant
+- Patient
 
 The authentication system manages:
 
 - User login.
+- Patient registration.
 - Protected routes.
-- User roles.
-- Authentication context.
-- Session management.
+- Role-based access.
+- Token management.
+- Session handling.
 
 ## Author
 
