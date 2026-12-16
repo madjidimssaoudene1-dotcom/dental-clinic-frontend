@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Eye, EyeOff, LockKeyhole, Mail, Stethoscope } from "lucide-react";
-import { Navigate, useLocation, useNavigate } from "react-router";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import toast from "react-hot-toast";
 import { useAuth } from "../../hooks/useAuth";
 
@@ -8,7 +8,7 @@ function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { login, isAuthenticated } = useAuth();
+  const { login, isAuthenticated, user } = useAuth();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -53,6 +53,7 @@ function LoginPage() {
     return Object.keys(validationErrors).length === 0;
   };
 
+  // Authenticate the user and redirect according to their role.
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -70,8 +71,10 @@ function LoginPage() {
 
       toast.success(data.message || "Login successful");
 
-      // Return to the originally requested page.
-      const destination = location.state?.from || "/dashboard";
+      const destination =
+        location.state?.from ||
+        (data.user.role === "patient" ? "/patient-portal" : "/dashboard");
+
       navigate(destination, { replace: true });
     } catch (error) {
       const message =
@@ -90,7 +93,12 @@ function LoginPage() {
 
   // Logged-in users do not need to see the login page.
   if (isAuthenticated) {
-    return <Navigate to="/dashboard" replace />;
+    return (
+      <Navigate
+        to={user?.role === "patient" ? "/patient-portal" : "/dashboard"}
+        replace
+      />
+    );
   }
 
   return (
@@ -258,7 +266,18 @@ function LoginPage() {
             </form>
           </div>
 
+          {/* Patient registration link */}
           <p className="mt-6 text-center text-sm text-slate-500">
+            Don't have an account?{" "}
+            <Link
+              to="/register"
+              className="font-semibold text-cyan-600 hover:text-cyan-700 hover:underline"
+            >
+              Register as a patient
+            </Link>
+          </p>
+
+          <p className="mt-3 text-center text-xs text-slate-400">
             Dental Clinic Management System
           </p>
         </div>

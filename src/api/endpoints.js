@@ -4,6 +4,7 @@
 export const API_ENDPOINTS = {
   AUTH: {
     LOGIN: "/auth/login",
+    REGISTER_PATIENT: "/auth/register/patient",
   },
 
   DASHBOARD: {
@@ -21,6 +22,8 @@ export const API_ENDPOINTS = {
   APPOINTMENTS: {
     LIST: "/appointments",
     BY_ID: (id) => `/appointments/${id}`,
+    PATIENT_BOOKING: "/appointments/patient-booking",
+    MY_APPOINTMENTS: "/appointments/my-appointments",
   },
 
   TREATMENTS: {
@@ -37,7 +40,6 @@ export const API_ENDPOINTS = {
 
   DENTAL_CHART: {
     BY_PATIENT: (patientId) => `/dental-chart/patient/${patientId}`,
-
     UPDATE_TOOTH: (patientId, toothNumber) =>
       `/dental-chart/patient/${patientId}/tooth/${toothNumber}`,
   },
